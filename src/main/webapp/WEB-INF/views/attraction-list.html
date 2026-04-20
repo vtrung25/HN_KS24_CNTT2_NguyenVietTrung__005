@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Attraction List</title>
+</head>
+<body>
+<form>
+    <input type="text" name="keyword" placeholder="Search" th:value="${param.keyword}">
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/add}">Add</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Description</th>
+        <th>Rating</th>
+        <th>Img</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="a : ${attractions}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.location}"></td>
+        <td th:text="${a.description}"></td>
+        <td th:text="${a.rating}"></td>
+        <td>
+            <img th:if="${a.coverImage != null && !#strings.isEmpty(a.coverImage)}"
+                 th:src="@{'/uploads/' + ${a.coverImage}}"
+                 width="50"
+                 alt="cover">
+        </td>
+        <td>
+            <a th:href="@{'/edit/' + ${a.id}}">Edit</a>
+            <a th:href="@{'/delete/' + ${a.id}}" onclick="return confirm('Delete?')">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
